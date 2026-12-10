@@ -1,27 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <script>
-    (() => {
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        // Open the homepage at the banner even when the saved URL includes a section.
-        if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
-        let userNavigated = false;
-        const rememberInput = () => { userNavigated = true; };
-        const inputs = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'hashchange'];
-        inputs.forEach(type => window.addEventListener(type, rememberInput, {passive:true}));
-        function showBanner() {
-            if (!userNavigated && !location.hash) window.scrollTo({top:0, left:0, behavior:'instant'});
-        }
-        document.addEventListener('DOMContentLoaded', showBanner, {once:true});
-        window.addEventListener('pageshow', () => {
-            requestAnimationFrame(() => {
-                showBanner();
-                inputs.forEach(type => window.removeEventListener(type, rememberInput));
-            });
-        }, {once:true});
-    })();
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SKIPPABEAT - Rocksteady Reggae Punk Whatever Ska</title>
@@ -30,7 +9,7 @@
     <!-- Google Fonts voor Ska / Punk Sfeer -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto+Condensed:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -53,7 +32,7 @@
         body {
             background-color: var(--bg-black);
             color: var(--text-white);
-            font-family: 'DM Sans',Arial,sans-serif;
+            font-family: 'Roboto Condensed', sans-serif;
             line-height: 1.6;
             overflow-x: hidden;
         }
@@ -188,7 +167,7 @@
             padding: 8px 18px;
             border-radius: 4px;
             cursor: pointer;
-            font-family: 'DM Sans',Arial,sans-serif;
+            font-family: 'Roboto Condensed', sans-serif;
             font-weight: bold;
             text-transform: uppercase;
             display: inline-flex;
@@ -407,7 +386,7 @@
         }
 
         .section-title {
-            font-family: 'Barlow Condensed',Impact,sans-serif;
+            font-family: 'Permanent Marker', cursive;
             font-size: 2.5rem;
             color: var(--accent-yellow);
             text-transform: uppercase;
@@ -611,15 +590,71 @@
         }
 
         /* Swipable Nieuws Slider Styles */
+        .news-slider-container {
+            position: relative;
+        }
 
+        .news-grid {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 15px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
 
+        .news-grid::-webkit-scrollbar {
+            height: 6px;
+        }
 
+        .news-grid::-webkit-scrollbar-track {
+            background: #111;
+            border-radius: 3px;
+        }
 
+        .news-grid::-webkit-scrollbar-thumb {
+            background: var(--accent-yellow);
+            border-radius: 3px;
+        }
 
+        .news-card {
+            flex: 0 0 calc(50% - 10px);
+            min-width: 280px;
+            scroll-snap-align: start;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
 
+        .news-card:hover {
+            border-color: var(--accent-yellow);
+        }
 
+        .news-date {
+            font-size: 0.85rem;
+            color: var(--accent-yellow);
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
 
+        .news-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-white);
+            margin-bottom: 10px;
+        }
 
+        .news-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
 
         .swipe-hint {
             text-align: right;
@@ -676,7 +711,7 @@
 
         .sidebar-card h3 {
             color: var(--accent-yellow);
-            font-family: 'Barlow Condensed',Impact,sans-serif;
+            font-family: 'Permanent Marker', cursive;
             margin-bottom: 15px;
             font-size: 1.4rem;
         }
@@ -850,7 +885,7 @@
         }
 
         .contact-box h2 {
-            font-family: 'Barlow Condensed',Impact,sans-serif;
+            font-family: 'Permanent Marker', cursive;
             font-size: 2.2rem;
             margin-bottom: 10px;
         }
@@ -967,6 +1002,9 @@
                 padding-bottom: 75%;
             }
 
+            .news-card {
+                flex: 0 0 85%;
+            }
 
             .bio-grid, .two-column-grid {
                 grid-template-columns: 1fr;
@@ -1019,47 +1057,7 @@
                 justify-content: center;
             }
         }
-    
-.poster{background:#ffcc00;color:#101010;overflow:hidden}.poster-inner{position:relative;isolation:isolate;max-width:1100px;margin:auto;padding:clamp(32px,5vw,75px) 24px}.poster p,.sleeve small{font:700 .72rem 'DM Sans',Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}.poster h1{font:900 clamp(5rem,13vw,10rem)/.77 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.045em;margin:23px 0}.poster a{display:inline-block;background:#101010;color:white;border-radius:24px;padding:9px 20px;text-decoration:none;font-weight:700}.record{position:absolute;z-index:-1;right:-4%;top:50%;width:min(55vw,630px);aspect-ratio:1;transform:translateY(-50%) rotate(-14deg);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,#ffffff22 4px,transparent 5px),conic-gradient(#111,#555,#080808,#444,#111);display:grid;place-items:center;box-shadow:10px 15px 0 #bc9800}.record i{width:35%;aspect-ratio:1;border-radius:50%;background:#e63946;display:grid;place-content:center;font:800 clamp(.8rem,2.6vw,2rem) 'Barlow Condensed',Impact,sans-serif}.record i:after{content:'';width:9px;height:9px;background:#111;border-radius:50%;margin:8px auto}
-.section-title{font-weight:800;font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;letter-spacing:-.025em;text-shadow:none;border:0}.container>section{margin-bottom:clamp(44px,7vw,86px)}section[id]{scroll-margin-top:90px}
-.deck{display:grid;place-items:center;overflow:hidden;perspective:900px;padding:20px 0}.sleeve{grid-area:1/1;width:min(58%,430px);aspect-ratio:1.7;padding:clamp(15px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;color:#101010;text-decoration:none;background:repeating-linear-gradient(135deg,transparent 0 12px,#0001 12px 14px),var(--ink);border-radius:5px;transition:transform .45s,opacity .45s}.sleeve b{font:800 clamp(1.6rem,5vw,4rem)/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}.sleeve[data-pos="0"]{z-index:2}.sleeve[data-pos="1"]{transform:translateX(62%) rotateY(-38deg) scale(.72);opacity:.55}.sleeve[data-pos="2"]{transform:translateX(-62%) rotateY(38deg) scale(.72);opacity:.55}.deck-nav{display:flex;gap:20px;align-items:center;justify-content:center;margin:0 0 24px}.deck-nav button{background:#171717;color:white;border:1px solid #777;border-radius:50%;height:44px;width:44px;font-size:20px;cursor:pointer}.deck-nav button:hover{background:#ffcc00;color:#111}
-@keyframes arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:no-preference){.arrived{animation:arrive 1.05s ease-out 120ms backwards}}@media(prefers-reduced-motion:reduce){.sleeve{transition:none}}@media(max-width:600px){.record{right:-30%;width:78vw}.poster p,.sleeve small{font-size:.62rem}}
-.deck .sleeve{width:min(75%,480px);aspect-ratio:auto;min-width:0;padding:12px;gap:12px}.sleeve iframe{display:block;border:0;border-radius:9px;background:#181818}.artist-link{text-align:center}.artist-link a{display:inline-flex;padding:10px 20px;background:#1ed760;color:#101010;font-weight:700;border-radius:30px;text-decoration:none}@media(max-width:420px){.deck .sleeve{width:90%}}
-
-.nav-links a{white-space:nowrap}
-@media(min-width:769px){
- .nav-container{max-width:1580px;padding-inline:clamp(16px,2.5vw,48px);gap:24px}
- .nav-links{gap:clamp(12px,1.5vw,28px);justify-content:space-between;flex:1}
- .nav-links a{font-size:clamp(.84rem,1vw,1rem)}
-}
-@media(min-width:769px) and (max-width:1250px){
- .nav-container{flex-wrap:wrap;gap:10px}
- .nav-links{flex-basis:100%}
-}
-
-#media .media-grid{display:block}
-#media .videos-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-bottom:24px}
-#media .video-container{border:1px solid #444;box-shadow:none;height:auto;aspect-ratio:16/9;padding:0}
-#media .photo-slider{height:clamp(240px,44vw,485px);padding:0;border:1px solid #444;box-shadow:none;background:#101010}
-#media .slide img{object-fit:contain}
-.photo-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:8px}
-.photo-thumb{padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;aspect-ratio:1.7;cursor:pointer;background:#161616;opacity:.68}
-.photo-thumb.active,.photo-thumb:hover,.photo-thumb:focus-visible{opacity:1;border-color:var(--accent-yellow)}
-.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:640px){#media .videos-column{grid-template-columns:1fr}.photo-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.slider-slides{transition:none}}
-
-@media (hover:hover) and (pointer:fine) {
-  :is(#disco,#shows):hover {border-color:var(--accent-yellow)}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .awaiting-arrival:not(:focus-within) {opacity:0}
-  :is(#disco,#shows) {transition:border-color .22s ease, transform .22s ease}
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  :is(#disco,#shows):hover {transform:scale(1.018)}
-}
-</style>
+    </style>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B1D0PSN8EL"></script>
@@ -1071,7 +1069,7 @@
       gtag('config', 'G-B1D0PSN8EL');
     </script>
 </head>
-<body id="home">
+<body>
 
     <!-- Ska Checkerboard Header Accent -->
     <div class="ska-checkerboard"></div>
@@ -1110,6 +1108,7 @@
                 <li><a href="#media" data-i18n="nav-media">Media</a></li>
                 <li><a href="#agenda" data-i18n="nav-agenda">Agenda</a></li>
                 <li><a href="#music" data-i18n="nav-music">Muziek</a></li>
+                <li><a href="#news" data-i18n="nav-news">Nieuws</a></li>
                 <li><a href="#about" data-i18n="nav-about">Over de Band</a></li>
                 <li><a href="#disco" data-i18n="nav-disco">Discografie</a></li>
                 <li><a href="#shows" data-i18n="nav-shows">Historie</a></li>
@@ -1147,6 +1146,10 @@
                 <h3 class="modal-title"><i class="fas fa-calendar-alt"></i> Optionele Speeldata</h3>
                 <ul class="optional-dates-list">
                     <li class="optional-date-item">
+                        <strong>Vr 12 feb 2027</strong>
+                        <span>Phoenix, Breda</span>
+                    </li>
+                    <li class="optional-date-item">
                         <strong>Za 15 mei</strong>
                         <span>Rock on the Kiosk, Phillipine <small style="color: var(--text-muted);">(waarschijnlijk niet)</small></span>
                     </li>
@@ -1155,16 +1158,12 @@
                         <span>Skatinee Festival Kalmthout</span>
                     </li>
                     <li class="optional-date-item">
-                        <strong>5 juni</strong>
-                        <span>Hoeven Live <small style="color: var(--text-muted);">(nog geen reactie)</small></span>
+                        <strong>Do 28 jun 2027</strong>
+                        <span>Jaxxtival, Roosendaal</span>
                     </li>
                     <li class="optional-date-item">
                         <strong>Zo 26 sep 2027</strong>
                         <span>Café Parkzicht, Breda</span>
-                    </li>
-                    <li class="optional-date-item">
-                        <strong>Data volgt</strong>
-                        <span>JaXXtival</span>
                     </li>
                 </ul>
                 <button type="button" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Uitloggen</button>
@@ -1196,7 +1195,9 @@
     </div>
 
     <!-- Top Banner Image -->
-    <header class="banner-container"><img class="banner-img" src="skippabeatbanner.jpg" alt="SKIPPABEAT"></header>
+    <div class="banner-container" id="home">
+        <img src="skippabeatbanner.jpg" alt="SKIPPABEAT Banner Logo" class="banner-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/4279x873/000000/ffcc00?text=*+SKIPPABEAT+*';">
+    </div>
 
     <!-- Ska Checkerboard Divider -->
     <div class="ska-checkerboard"></div>
@@ -1205,7 +1206,7 @@
         
         <!-- Socials & Merch Buttons -->
         <section class="socials-section">
-            <h2 style="font-family: 'Barlow Condensed',Impact,sans-serif; color: var(--accent-yellow); font-size: 1.8rem;" data-i18n="socials-title">Volg, Beluister & Shop</h2>
+            <h2 style="font-family: 'Permanent Marker', cursive; color: var(--accent-yellow); font-size: 1.8rem;" data-i18n="socials-title">Volg, Beluister & Shop</h2>
             <div class="socials-grid">
                 <a href="https://open.spotify.com/playlist/3777lvTclFPTr0iFdaXfcM" target="_blank" class="social-card spotify" title="Spotify" aria-label="Spotify">
                     <i class="fab fa-spotify"></i>
@@ -1232,17 +1233,19 @@
         <section id="media">
             <h2 class="section-title" data-i18n="section-media">Video & Foto's</h2>
             <div class="media-grid">
+                <!-- Videos Left Column -->
                 <div class="videos-column">
                     <!-- Nieuwe Video (Goudse Skaas 2026) -->
                     <div class="video-container">
-                        <iframe loading="lazy" data-player-src="https://www.youtube.com/embed/3ujJyYbPj2A" title="SKIPPABEAT op Goudse Skaas 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/3ujJyYbPj2A" title="SKIPPABEAT op Goudse Skaas 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <!-- Bestaande Promo Video -->
                     <div class="video-container">
-                        <iframe loading="lazy" data-player-src="https://www.youtube.com/embed/Vga_2ITu6IU" title="SKIPPABEAT - Promo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/Vga_2ITu6IU" title="SKIPPABEAT - Promo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
-                <div class="media-photos">
+
+                <!-- Photo Slider Right -->
                 <div class="photo-slider" id="photoSlider">
                     <div class="slider-slides" id="sliderSlides">
                         <div class="slide"><img src="skip1.jpg" alt="Skippabeat Foto 1"></div>
@@ -1256,8 +1259,7 @@
                     </div>
                     <button type="button" class="slider-btn prev" onclick="moveSlide(-1)" aria-label="Vorige foto"><i class="fas fa-chevron-left"></i></button>
                     <button type="button" class="slider-btn next" onclick="moveSlide(1)" aria-label="Volgende foto"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                <div class="photo-thumbs" id="sliderDots"></div>
+                    <div class="slider-dots" id="sliderDots"></div>
                 </div>
             </div>
         </section>
@@ -1293,9 +1295,54 @@
         <!-- Spotify Player Section -->
         <section id="music">
             <h2 class="section-title" data-i18n="section-music">Beluister op Spotify</h2>
-            <div class="deck"><div class="sleeve" style="--ink:#ffcc00" data-pos="0"><small>SKIPPABEAT · 01</small><iframe title="SKIPPABEAT · Spotify · 01" data-player-src="https://open.spotify.com/embed/track/0xRUtl5yuRsVBLxt1ofj3U?theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" tabindex="0"></iframe></div><div class="sleeve" style="--ink:#e63946" data-pos="1"><small>SKIPPABEAT · 02</small><iframe title="SKIPPABEAT · Spotify · 02" data-player-src="https://open.spotify.com/embed/track/2b4fOvfTR7F7WbbE6qbJHo?theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" tabindex="-1"></iframe></div><div class="sleeve" style="--ink:#eee8db" data-pos="2"><small>SKIPPABEAT · 03</small><iframe title="SKIPPABEAT · Spotify · 03" data-player-src="https://open.spotify.com/embed/track/6izx1VSUFmQ9IMGc7zzNp4?theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" tabindex="-1"></iframe></div></div><div class="deck-nav"><button type="button" aria-label="Previous">←</button><output aria-live="polite">01 / 03</output><button type="button" aria-label="Next">→</button></div><div class="artist-link"><a href="https://open.spotify.com/artist/3bOukEWTf5rJq3fXRO6x4N">SKIPPABEAT · Spotify ↗</a></div>
+            <div class="spotify-container">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/3777lvTclFPTr0iFdaXfcM?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
         </section>
 
+        <!-- Swipable Nieuws & Updates Sectie -->
+        <section id="news">
+            <h2 class="section-title" data-i18n="section-news">Nieuws & Updates</h2>
+            <div class="swipe-hint" data-i18n="swipe-hint">
+                <i class="fas fa-arrow-right"></i> Swipe voor oudere berichten
+            </div>
+            <div class="news-slider-container">
+                <div class="news-grid">
+                    <!-- Nieuwst Bericht: Oktober 2026 -->
+                    <div class="news-card">
+                        <div>
+                            <div class="news-date" data-i18n="news-0-date">Oktober 2026</div>
+                            <h3 data-i18n="news-0-title">Feest met de nieuwe bezetting!</h3>
+                            <p data-i18n="news-0-text">Onze vernieuwde bezetting heeft op 10 oktober een vliegende start gemaakt: het optreden op Gouds Skaas in Gouda werd één groot feest.<br><br>Smaakt dit naar meer? Op 13 november staat de band in CRAFFT Breda, met Skankin' Rebels als voorprogramma. Zorg dat je erbij bent!</p>
+                        </div>
+                    </div>
+                    <!-- Bericht 1: September 2026 -->
+                    <div class="news-card">
+                        <div>
+                            <div class="news-date" data-i18n="news-1-date">September 2026</div>
+                            <h3 data-i18n="news-1-title">Wat een avond! Afscheid Marco & Mark</h3>
+                            <p data-i18n="news-1-text">Op 30 augustus speelden we het laatste optreden met Marco en Mark in Café Parkzicht, Breda. De zaal was tot de nok gevuld, de sfeer intens, het feest groots. Samen met jullie hebben we hun jarenlange inzet, energie en muzikaliteit gevierd. Dank aan iedereen die deze bijzondere avond heeft gedeeld!</p>
+                        </div>
+                    </div>
+                    <!-- Bericht 2: Augustus 2026 -->
+                    <div class="news-card">
+                        <div>
+                            <div class="news-date" data-i18n="news-2-date">Augustus 2026</div>
+                            <h3 data-i18n="news-2-title">De band is weer compleet!</h3>
+                            <p data-i18n="news-2-text">Onze oproep voor nieuwe bandleden werd massaal gedeeld en we kregen een enorme hoeveelheid berichten, tips en aanmeldingen. Geweldig dat zoveel mensen met ons meeleven! Dankzij al die support kunnen we met trots zeggen dat Skippabeat weer compleet is. Nieuwe gezichten, nieuwe energie — klaar voor de volgende ronde optredens!</p>
+                        </div>
+                    </div>
+                    <!-- Bericht 3: Juli 2026 -->
+                    <div class="news-card">
+                        <div>
+                            <div class="news-date" data-i18n="news-3-date">Juli 2026</div>
+                            <h3 data-i18n="news-3-title">Nieuwe bandleden gezocht</h3>
+                            <p data-i18n="news-3-text">Skippabeat zoekt nieuwe leden! We zijn op zoek naar een ska-gitarist(e), trombonist(e) en trompettist(e). Zin om mee te knallen? Stuur ons een bericht!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Band Bio & Line-up -->
         <section id="about">
@@ -1419,6 +1466,7 @@
                 "nav-media": "Media",
                 "nav-agenda": "Agenda",
                 "nav-music": "Muziek",
+                "nav-news": "Nieuws",
                 "nav-about": "Over de Band",
                 "nav-disco": "Discografie",
                 "nav-shows": "Historie",
@@ -1426,7 +1474,20 @@
                 "socials-title": "Volg, Beluister & Shop",
                 "section-media": "Video & Foto's",
                 "section-music": "Beluister op Spotify",
+                "section-news": "Nieuws & Updates",
                 "swipe-hint": '<i class="fas fa-arrow-right"></i> Swipe voor oudere berichten',
+                "news-0-date": "Oktober 2026",
+                "news-0-title": "Feest met de nieuwe bezetting!",
+                "news-0-text": "Onze vernieuwde bezetting heeft op 10 oktober een vliegende start gemaakt: het optreden op Gouds Skaas in Gouda werd één groot feest.<br><br>Smaakt dit naar meer? Op 13 november staat de band in CRAFFT Breda, met Skankin' Rebels als voorprogramma. Zorg dat je erbij bent!",
+                "news-1-date": "September 2026",
+                "news-1-title": "Wat een avond! Afscheid Marco & Mark",
+                "news-1-text": "Op 30 augustus speelden we het laatste optreden met Marco en Mark in Café Parkzicht, Breda. De zaal was tot de nok gevuld, de sfeer intens, het feest groots. Samen met jullie hebben we hun jarenlange inzet, energie en muzikaliteit gevierd. Dank aan iedereen die deze bijzondere avond heeft gedeeld!",
+                "news-2-date": "Augustus 2026",
+                "news-2-title": "De band is weer compleet!",
+                "news-2-text": "Onze oproep voor nieuwe bandleden werd massaal gedeeld en we kregen een enorme hoeveelheid berichten, tips en aanmeldingen. Geweldig dat zoveel mensen met ons meeleven! Dankzij al die support kunnen we met trots zeggen dat Skippabeat weer compleet is. Nieuwe gezichten, nieuwe energie — klaar voor de volgende ronde optredens!",
+                "news-3-date": "Juli 2026",
+                "news-3-title": "Nieuwe bandleden gezocht",
+                "news-3-text": "Skippabeat zoekt nieuwe leden! We zijn op zoek naar een ska-gitarist(e), trombonist(e) en trompettist(e). Zin om mee te knallen? Stuur ons een bericht!",
                 "section-agenda": "Live Agenda",
                 "month-oct": "OKT 2026",
                 "month-nov": "NOV 2026",
@@ -1471,6 +1532,7 @@
                 "nav-media": "Media",
                 "nav-agenda": "Tour Dates",
                 "nav-music": "Music",
+                "nav-news": "News",
                 "nav-about": "About the Band",
                 "nav-disco": "Discography",
                 "nav-shows": "History",
@@ -1478,7 +1540,20 @@
                 "socials-title": "Follow, Listen & Shop",
                 "section-media": "Video & Photos",
                 "section-music": "Listen on Spotify",
+                "section-news": "News & Updates",
                 "swipe-hint": '<i class="fas fa-arrow-right"></i> Swipe for older posts',
+                "news-0-date": "October 2026",
+                "news-0-title": "Party with the new lineup!",
+                "news-0-text": "Our renewed lineup got off to a flying start on October 10th: the performance at Gouds Skaas in Gouda was one big party.<br><br>Want to hear more? On November 13th, the band plays at CRAFFT Breda with Skankin' Rebels as support act. Be there!",
+                "news-1-date": "September 2026",
+                "news-1-title": "What a night! Farewell Marco & Mark",
+                "news-1-text": "On August 30th we played our final show with Marco and Mark at Café Parkzicht, Breda. The venue was packed to the brim, the atmosphere intense, and the party wild. Together with you, we celebrated their years of dedication, energy, and music. Thank you to everyone who shared this special night with us!",
+                "news-2-date": "August 2026",
+                "news-2-title": "The band is complete again!",
+                "news-2-text": "Our call for new band members was shared massively, resulting in a huge wave of messages, leads, and applications. Awesome to see so many people care about Skippabeat! Thanks to all that support, we can proudly say Skippabeat is fully complete again. New faces, new energy — ready for the next round of shows!",
+                "news-3-date": "July 2026",
+                "news-3-title": "New band members wanted",
+                "news-3-text": "Skippabeat is looking for new members! We are searching for a ska guitarist, trombonist, and trumpeter. Ready to blow the roof off? Send us a message!",
                 "section-agenda": "Live Agenda",
                 "month-oct": "OCT 2026",
                 "month-nov": "NOV 2026",
@@ -1523,6 +1598,7 @@
                 "nav-media": "Média",
                 "nav-agenda": "Concerts",
                 "nav-music": "Musique",
+                "nav-news": "Actualités",
                 "nav-about": "Le Groupe",
                 "nav-disco": "Discographie",
                 "nav-shows": "Historique",
@@ -1530,7 +1606,20 @@
                 "socials-title": "Suivez, Écoutez & Achetez",
                 "section-media": "Vidéo & Photos",
                 "section-music": "Écoutez sur Spotify",
+                "section-news": "Actualités & Mises à jour",
                 "swipe-hint": '<i class="fas fa-arrow-right"></i> Glissez pour les anciens messages',
+                "news-0-date": "Octobre 2026",
+                "news-0-title": "Fête avec la nouvelle formation !",
+                "news-0-text": "Notre nouvelle formation a démarré sur les chapeaux de roue le 10 octobre : notre concert à Gouds Skaas à Gouda a été une vraie fête.<br><br>Vous en voulez encore ? Le 13 novembre, le groupe sera à CRAFFT Breda, avec Skankin' Rebels en première partie. Soyez au rendez-vous !",
+                "news-1-date": "Septembre 2026",
+                "news-1-title": "Quelle soirée ! Adieu Marco & Mark",
+                "news-1-text": "Le 30 août, nous avons joué notre dernier concert avec Marco et Mark au Café Parkzicht à Breda. La salle était comble, l'ambiance intense et la fête incroyable. Merci à tous d'avoir partagé cette soirée spéciale avec nous !",
+                "news-2-date": "Août 2026",
+                "news-2-title": "Le groupe est de nouveau au complet !",
+                "news-2-text": "Notre appel pour trouver de nouveaux membres a été largement partagé. Grâce à tout ce soutien, nous sommes fiers d'annoncer que Skippabeat est à nouveau au complet. Nouveaux visages, nouvelle énergie — prêts pour la suite !",
+                "news-3-date": "Juillet 2026",
+                "news-3-title": "Recherche de nouveaux musiciens",
+                "news-3-text": "Skippabeat recherche de nouveaux membres ! Nous cherchons un(e) guitariste ska, un(e) tromboniste et un(e) trompettiste. Envie de nous rejoindre ? Envoyez-nous un message !",
                 "section-agenda": "Concerts à venir",
                 "month-oct": "OCT 2026",
                 "month-nov": "NOV 2026",
@@ -1575,6 +1664,7 @@
                 "nav-media": "Medien",
                 "nav-agenda": "Termine",
                 "nav-music": "Musik",
+                "nav-news": "Neuigkeiten",
                 "nav-about": "Über die Band",
                 "nav-disco": "Diskografie",
                 "nav-shows": "Historie",
@@ -1582,7 +1672,20 @@
                 "socials-title": "Folgen, Hören & Shoppen",
                 "section-media": "Video & Fotos",
                 "section-music": "Auf Spotify hören",
+                "section-news": "Neuigkeiten & Updates",
                 "swipe-hint": '<i class="fas fa-arrow-right"></i> Wischen für ältere Beiträge',
+                "news-0-date": "Oktober 2026",
+                "news-0-title": "Party mit der neuen Besetzung!",
+                "news-0-text": "Unsere erneuerte Besetzung hat am 10. Oktober einen Raketenstart hingelegt: Der Auftritt bei Gouds Skaas in Gouda war ein riesiges Fest.<br><br>Lust auf mehr? Am 13. November steht die Band im CRAFFT Breda, mit Skankin' Rebels als Vorband. Sei dabei!",
+                "news-1-date": "September 2026",
+                "news-1-title": "Was für ein Abend! Abschied Marco & Mark",
+                "news-1-text": "Am 30. August spielten wir die letzte Show mit Marco und Mark im Café Parkzicht in Breda. Der Saal war gesteckt voll, die Stimmung intensiv, das Fest riesig. Danke an alle, die diesen besonderen Abend mit uns geteilt haben!",
+                "news-2-date": "August 2026",
+                "news-2-title": "Die Band ist wieder komplett!",
+                "news-2-text": "Unser Aufruf nach neuen Bandmitgliedern wurde riesig geteilt. Dank all der Unterstützung können wir stolz verkünden: Skippabeat ist wieder komplett. Neue Gesichter, neue Energie — bereit für die nächsten Shows!",
+                "news-3-date": "Juli 2026",
+                "news-3-title": "Neue Bandmitglieder gesucht",
+                "news-3-text": "Skippabeat sucht neue Mitglieder! Wir suchen eine(n) Ska-Gitarrist(en), Posaunist(en) und Trompeter(in). Lust mitzumachen? Schreib uns eine Nachricht!",
                 "section-agenda": "Live-Termine",
                 "month-oct": "OKT 2026",
                 "month-nov": "NOV 2026",
@@ -1773,30 +1876,25 @@
         const slides = document.querySelectorAll('.slide');
         const sliderSlides = document.getElementById('sliderSlides');
         const sliderDots = document.getElementById('sliderDots');
-
+        let autoSlideTimer;
 
         if (slides.length > 0 && sliderSlides && sliderDots) {
-            slides.forEach((slide, index) => {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                const thumb = slide.querySelector('img').cloneNode();
-                dot.appendChild(thumb);
-                dot.setAttribute('aria-pressed', String(index === 0));
-                dot.classList.add('photo-thumb');
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
                 if (index === 0) dot.classList.add('active');
                 dot.addEventListener('click', () => goToSlide(index));
                 sliderDots.appendChild(dot);
             });
 
-
+            startAutoSlide();
         }
 
         function updateSlider() {
             if (!sliderSlides) return;
             sliderSlides.style.transform = `translateX(-${currentSlide * 100}%)`;
-            const dots = sliderDots.children;
-            Array.from(dots).forEach((dot, index) => {
-                dot.setAttribute('aria-pressed', String(index === currentSlide));
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
                 dot.classList.toggle('active', index === currentSlide);
             });
         }
@@ -1805,14 +1903,26 @@
             if (slides.length === 0) return;
             currentSlide = (currentSlide + direction + slides.length) % slides.length;
             updateSlider();
-
+            resetAutoSlide();
         }
 
         function goToSlide(index) {
             if (slides.length === 0) return;
             currentSlide = index;
             updateSlider();
+            resetAutoSlide();
+        }
 
+        function startAutoSlide() {
+            autoSlideTimer = setInterval(() => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlider();
+            }, 4000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideTimer);
+            startAutoSlide();
         }
 
         function setLanguage(lang) {
@@ -1831,55 +1941,5 @@
             });
         }
     </script>
-<script>
-(()=>{
- const deck=document.querySelector('.deck'), cards=[...deck.children], nav=document.querySelector('.deck-nav');
- let active=0;
- function select(index){
-  active=(index+cards.length)%cards.length;
-  cards.forEach((card,i)=>{const pos=(i-active+cards.length)%cards.length;card.dataset.pos=pos;card.querySelector("iframe").tabIndex=pos===0?0:-1;card.toggleAttribute("inert",pos!==0)});
-  nav.querySelector('output').textContent=String(active+1).padStart(2,'0')+' / 03';
- }
- nav.firstElementChild.onclick=()=>select(active-1);
- nav.lastElementChild.onclick=()=>select(active+1);
- cards.forEach((card,i)=>card.onclick=e=>{if(i!==active){e.preventDefault();select(i)}});
- select(0);
- if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-   const observer = new IntersectionObserver(entries => {
-     for (const entry of entries) {
-       if (!entry.isIntersecting) continue;
-       entry.target.classList.remove('awaiting-arrival');
-       entry.target.classList.add('arrived');
-       observer.unobserve(entry.target);
-     }
-   }, {rootMargin: '0px 0px -8% 0px'});
-   document.querySelectorAll('.container > section:not(#media), #media > h2, #media .media-photos, #media .video-container, .container > .two-column-grid').forEach(section => {
-     if (section.matches('.socials-section, #media > h2') || section.getBoundingClientRect().top >= innerHeight) {
-       section.classList.add('awaiting-arrival');
-       observer.observe(section);
-     }
-   });
- }
-})();
-</script><script>
-(() => {
-    const players = document.querySelectorAll('iframe[data-player-src]');
-    function load(player) {
-        player.src = player.dataset.playerSrc;
-        delete player.dataset.playerSrc;
-    }
-    if (!('IntersectionObserver' in window)) {
-        players.forEach(load);
-        return;
-    }
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            observer.unobserve(entry.target);
-            load(entry.target);
-        });
-    });
-    players.forEach(player => observer.observe(player));
-})();
-</script></body>
+</body>
 </html>
