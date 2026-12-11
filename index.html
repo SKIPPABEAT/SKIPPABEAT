@@ -234,6 +234,27 @@
             opacity: 1;
         }
 
+        /* Kerst Popup Styling */
+        .kerst-modal-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--accent-yellow);
+            border-radius: 8px;
+            width: 92%;
+            max-width: 560px;
+            padding: 14px;
+            position: relative;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.92);
+            text-align: center;
+        }
+
+        .kerst-modal-img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+        }
+
         .modal-card {
             background-color: var(--bg-card);
             border: 2px solid var(--accent-yellow);
@@ -1135,6 +1156,14 @@
         </div>
     </nav>
 
+    <!-- Modal Popup voor Kerst (SKIPKERST.jpg) -->
+    <div class="modal-overlay" id="kerstModal" role="dialog" aria-modal="true" aria-label="Kerstbericht SKIPPABEAT">
+        <div class="kerst-modal-card">
+            <button type="button" class="modal-close" onclick="closeKerstModal()" aria-label="Sluiten">&times;</button>
+            <img src="SKIPKERST.jpg" alt="SKIPPABEAT Kerst" class="kerst-modal-img">
+        </div>
+    </div>
+
     <!-- Modal Popup voor Inloggen & Optionele Speeldata -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
@@ -1778,12 +1807,17 @@
             if (e.target === riderModal) {
                 closeRiderModal();
             }
+            const kerstModal = document.getElementById('kerstModal');
+            if (e.target === kerstModal) {
+                closeKerstModal();
+            }
         });
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeLoginModal();
                 closeRiderModal();
+                closeKerstModal();
             }
         });
 
@@ -1847,6 +1881,51 @@
             updateSlider();
 
         }
+
+        // Kerst Popup Logica (eerste bezoek, 10 seconden, t/m 26 december)
+        let kerstAutoCloseTimer = null;
+
+        function shouldShowKerstPopup() {
+            const now = new Date();
+            const year = now.getFullYear();
+            // Geldig t/m 26 december 23:59:59 van het huidige jaar
+            const cutoffDate = new Date(year, 11, 26, 23, 59, 59, 999);
+            if (now > cutoffDate) return false;
+
+            const seenKey = 'skippa_kerst_popup_seen_' + year;
+            try {
+                if (localStorage.getItem(seenKey) === 'true') return false;
+            } catch (e) {}
+            return true;
+        }
+
+        function openKerstModal() {
+            const modal = document.getElementById('kerstModal');
+            if (!modal) return;
+            modal.classList.add('active');
+            clearTimeout(kerstAutoCloseTimer);
+            kerstAutoCloseTimer = setTimeout(() => {
+                closeKerstModal();
+            }, 10000);
+        }
+
+        function closeKerstModal() {
+            const modal = document.getElementById('kerstModal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            clearTimeout(kerstAutoCloseTimer);
+            kerstAutoCloseTimer = null;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (shouldShowKerstPopup()) {
+                const year = new Date().getFullYear();
+                try {
+                    localStorage.setItem('skippa_kerst_popup_seen_' + year, 'true');
+                } catch (e) {}
+                openKerstModal();
+            }
+        });
 
         function setLanguage(lang) {
             document.documentElement.lang = lang;
