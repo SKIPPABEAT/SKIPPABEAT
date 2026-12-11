@@ -396,6 +396,13 @@
             object-fit: cover;
             object-position: center 45%;
             display: block;
+            background-color: #000;
+            opacity: 0;
+            transition: opacity 0.25s ease-in;
+        }
+
+        .banner-video.is-ready {
+            opacity: 1;
         }
 
         @media (max-width: 768px) {
@@ -1207,10 +1214,21 @@
 
     <!-- Top Banner Video -->
     <header class="banner-container">
-        <video class="banner-video" autoplay loop muted playsinline preload="metadata" poster="skippabeatbanner.jpg" aria-label="SKIPPABEAT Live Banner">
+        <video class="banner-video" id="bannerVideo" autoplay loop muted playsinline preload="auto" aria-label="SKIPPABEAT Live Banner">
             <source src="SKIPBANNER.mp4" type="video/mp4">
-            <img class="banner-video" src="skippabeatbanner.jpg" alt="SKIPPABEAT">
         </video>
+        <script>
+            (() => {
+                const v = document.getElementById('bannerVideo');
+                if (!v) return;
+                const show = () => v.classList.add('is-ready');
+                if (v.readyState >= 2) show();
+                else {
+                    v.addEventListener('playing', show, { once: true });
+                    v.addEventListener('loadeddata', show, { once: true });
+                }
+            })();
+        </script>
     </header>
 
     <!-- Ska Checkerboard Divider -->
