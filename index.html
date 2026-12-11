@@ -376,7 +376,7 @@
             font-size: 0.95rem;
         }
 
-        /* Banner Header */
+        /* Banner Header (Video Hero) */
         .banner-container {
             width: 100%;
             background-color: #000;
@@ -384,15 +384,25 @@
             justify-content: center;
             align-items: center;
             border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
         }
 
-        .banner-img {
+        .banner-video {
             width: 100%;
             max-width: 1200px;
-            height: auto;
-            aspect-ratio: 4279 / 873;
+            aspect-ratio: 16 / 9;
+            max-height: 540px;
             object-fit: cover;
+            object-position: center 45%;
             display: block;
+        }
+
+        @media (max-width: 768px) {
+            .banner-video {
+                aspect-ratio: 16 / 9;
+                max-height: none;
+            }
         }
 
         /* Main Container */
@@ -1195,8 +1205,13 @@
         </div>
     </div>
 
-    <!-- Top Banner Image -->
-    <header class="banner-container"><img class="banner-img" src="skippabeatbanner.jpg" alt="SKIPPABEAT"></header>
+    <!-- Top Banner Video -->
+    <header class="banner-container">
+        <video class="banner-video" autoplay loop muted playsinline preload="metadata" poster="skippabeatbanner.jpg" aria-label="SKIPPABEAT Live Banner">
+            <source src="SKIPBANNER.mp4" type="video/mp4">
+            <img class="banner-video" src="skippabeatbanner.jpg" alt="SKIPPABEAT">
+        </video>
+    </header>
 
     <!-- Ska Checkerboard Divider -->
     <div class="ska-checkerboard"></div>
