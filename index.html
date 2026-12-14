@@ -233,8 +233,7 @@
             display: flex;
             opacity: 1;
         }
-
-        .modal-card {
+.modal-card {
             background-color: var(--bg-card);
             border: 2px solid var(--accent-yellow);
             border-radius: 8px;
@@ -1044,14 +1043,34 @@
 .deck .sleeve{width:min(75%,480px);aspect-ratio:auto;min-width:0;padding:12px;gap:12px}.sleeve iframe{display:block;border:0;border-radius:9px;background:#181818}.artist-link{text-align:center}.artist-link a{display:inline-flex;padding:10px 20px;background:#1ed760;color:#101010;font-weight:700;border-radius:30px;text-decoration:none}@media(max-width:420px){.deck .sleeve{width:90%}}
 
 .nav-links a{white-space:nowrap}
-@media(min-width:769px){
- .nav-container{max-width:1580px;padding-inline:clamp(16px,2.5vw,48px);gap:24px}
- .nav-links{gap:clamp(12px,1.5vw,28px);justify-content:space-between;flex:1}
- .nav-links a{font-size:clamp(.84rem,1vw,1rem)}
+.nav-links a.nav-shop-link{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ background-color:var(--accent-yellow);
+ color:#000;
+ padding:6px 13px;
+ border-radius:4px;
+ font-weight:800;
+ transition:background-color .2s ease,color .2s ease,transform .2s ease;
 }
-@media(min-width:769px) and (max-width:1250px){
+.nav-links a.nav-shop-link:hover{
+ background-color:var(--accent-red);
+ color:#fff;
+}
+@media(min-width:769px){
+ .nav-container{max-width:1580px;padding-inline:clamp(16px,2.5vw,48px);gap:20px}
+ .nav-links{gap:clamp(10px,1.25vw,24px);justify-content:space-between;flex:1}
+ .nav-links a{font-size:clamp(.8rem,.92vw,.98rem)}
+}
+@media(min-width:769px) and (max-width:1320px){
  .nav-container{flex-wrap:wrap;gap:10px}
  .nav-links{flex-basis:100%}
+}
+@media(max-width:768px){
+ .nav-links li{width:100%;text-align:center}
+ .nav-links a.nav-shop-link{width:100%;max-width:240px;padding:10px 18px;margin-top:4px}
 }
 
 #media .media-grid{display:block}
@@ -1131,11 +1150,12 @@
                 <li><a href="#disco" data-i18n="nav-disco">Discografie</a></li>
                 <li><a href="#shows" data-i18n="nav-shows">Historie</a></li>
                 <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
+                <li><a href="https://epicmerchstore.com/collection/artists/skippabeat/" target="_blank" rel="noopener noreferrer" class="nav-shop-link" data-i18n="nav-shop"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Shop</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Modal Popup voor Inloggen & Optionele Speeldata -->
+<!-- Modal Popup voor Inloggen & Optionele Speeldata -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
             <button type="button" class="modal-close" onclick="closeLoginModal()">&times;</button>
@@ -1240,22 +1260,22 @@
         <section class="socials-section">
             <h2 style="font-family: 'Barlow Condensed',Impact,sans-serif; color: var(--accent-yellow); font-size: 1.8rem;" data-i18n="socials-title">Volg, Beluister & Shop</h2>
             <div class="socials-grid">
-                <a href="https://open.spotify.com/playlist/3777lvTclFPTr0iFdaXfcM" target="_blank" class="social-card spotify" title="Spotify" aria-label="Spotify">
+                <a href="https://open.spotify.com/playlist/3777lvTclFPTr0iFdaXfcM" target="_blank" rel="noopener noreferrer" class="social-card spotify" title="Spotify" aria-label="Spotify">
                     <i class="fab fa-spotify"></i>
                 </a>
-                <a href="https://www.youtube.com/@skippabeat6134/videos" target="_blank" class="social-card youtube" title="YouTube" aria-label="YouTube">
+                <a href="https://www.youtube.com/@skippabeat6134/videos" target="_blank" rel="noopener noreferrer" class="social-card youtube" title="YouTube" aria-label="YouTube">
                     <i class="fab fa-youtube"></i>
                 </a>
-                <a href="https://www.facebook.com/skippabeatNL" target="_blank" class="social-card facebook" title="Facebook" aria-label="Facebook">
+                <a href="https://www.facebook.com/skippabeatNL" target="_blank" rel="noopener noreferrer" class="social-card facebook" title="Facebook" aria-label="Facebook">
                     <i class="fab fa-facebook"></i>
                 </a>
-                <a href="https://www.instagram.com/skippabeatnl/" target="_blank" class="social-card instagram" title="Instagram" aria-label="Instagram">
+                <a href="https://www.instagram.com/skippabeatnl/" target="_blank" rel="noopener noreferrer" class="social-card instagram" title="Instagram" aria-label="Instagram">
                     <i class="fab fa-instagram"></i>
                 </a>
-                <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" class="social-card songkick" title="Songkick" aria-label="Songkick">
+                <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" rel="noopener noreferrer" class="social-card songkick" title="Songkick" aria-label="Songkick">
                     <i class="fas fa-ticket-alt"></i>
                 </a>
-                <a href="https://epicmerchstore.com/collection/artists/skippabeat/" target="_blank" class="social-card merch" title="Official Merch" aria-label="Official Merch">
+                <a href="https://epicmerchstore.com/collection/artists/skippabeat/" target="_blank" rel="noopener noreferrer" class="social-card merch" title="Official Merch" aria-label="Official Merch">
                     <i class="fas fa-shopping-bag"></i>
                 </a>
             </div>
@@ -1319,7 +1339,7 @@
             </div>
             
             <p style="text-align: center; margin-top: 20px; font-size: 0.95rem; color: var(--text-muted);" data-i18n="agenda-footer">
-                Blijf op de hoogte van nieuwe showbekendmakingen via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" style="color: var(--accent-yellow);">Songkick</a> en onze socials!
+                Blijf op de hoogte van nieuwe showbekendmakingen via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow);">Songkick</a> en onze socials!
             </p>
         </section>
 
@@ -1356,17 +1376,17 @@
                         <h3 data-i18n="lineup-title">Bandbezetting</h3>
                         <p style="margin-bottom: 10px; font-size: 0.9rem; color: var(--text-muted);" data-i18n="lineup-subtitle">Elfkoppige bezetting op het podium:</p>
                         <ul class="band-list">
-                            <li><span>Mariska Kerst</span> <span class="role" data-i18n="role-vocals">Zang</span></li>
-                            <li><span>Michael Benjaminsz</span> <span class="role" data-i18n="role-hypeman">Zang / Hypeman</span></li>
-                            <li><span>Erik De Ridder</span> <span class="role" data-i18n="role-guitar">Gitaar</span></li>
-                            <li><span>Dirk Kleemans</span> <span class="role" data-i18n="role-bass">Basgitaar</span></li>
-                            <li><span>Sander Martinet</span> <span class="role" data-i18n="role-keys-trumpet">Toetsen & Trompet</span></li>
-                            <li><span>Hans Albers</span> <span class="role" data-i18n="role-drums">Drums</span></li>
-                            <li><span>Tim Schrijver</span> <span class="role" data-i18n="role-percussion">Percussie</span></li>
-                            <li><span>Renate de Jong</span> <span class="role" data-i18n="role-sax">Sax</span></li>
-                            <li><span>Wouter van Bavel</span> <span class="role" data-i18n="role-trombone">Trombone</span></li>
-                            <li><span>Leo van Mook</span> <span class="role" data-i18n="role-trumpet">Trompet</span></li>
-                            <li><span>Diederik Smits</span> <span class="role" data-i18n="role-trumpet">Trompet</span></li>
+                            <li><span data-i18n="member-mariska">Mariska Kerst</span> <span class="role" data-i18n="role-vocals">Zang</span></li>
+                            <li><span data-i18n="member-michael">Michael Benjaminsz</span> <span class="role" data-i18n="role-hypeman">Zang / Hypeman</span></li>
+                            <li><span data-i18n="member-erik">Erik De Ridder</span> <span class="role" data-i18n="role-guitar">Gitaar</span></li>
+                            <li><span data-i18n="member-dirk">Dirk Kleemans</span> <span class="role" data-i18n="role-bass">Basgitaar</span></li>
+                            <li><span data-i18n="member-sander">Sander Martinet</span> <span class="role" data-i18n="role-keys-trumpet">Toetsen & Trompet</span></li>
+                            <li><span data-i18n="member-hans">Hans Albers</span> <span class="role" data-i18n="role-drums">Drums</span></li>
+                            <li><span data-i18n="member-tim">Tim Schrijver</span> <span class="role" data-i18n="role-percussion">Percussie</span></li>
+                            <li><span data-i18n="member-renate">Renate de Jong</span> <span class="role" data-i18n="role-sax">Sax</span></li>
+                            <li><span data-i18n="member-wouter">Wouter van Bavel</span> <span class="role" data-i18n="role-trombone">Trombone</span></li>
+                            <li><span data-i18n="member-leo">Leo van Mook</span> <span class="role" data-i18n="role-trumpet">Trompet</span></li>
+                            <li><span data-i18n="member-diederik">Diederik Smits</span> <span class="role" data-i18n="role-trumpet">Trompet</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1390,9 +1410,9 @@
             <section id="shows" class="sidebar-card" style="margin-bottom: 0;">
                 <h3 style="font-size: 1.8rem; color: var(--accent-yellow);" data-i18n="section-shows">Podia & Festivals</h3>
                 <ul class="shows-list" style="margin-top: 15px;">
-                    <li><strong data-i18n="shows-venues-title">Podia:</strong> Paradiso Amsterdam, Breda Mezz, Tilburg 013, Bibelot Dordrecht, Den Bosch W2, EM2 Groningen, So What Gouda.</li>
-                    <li><strong data-i18n="shows-festivals-title">Festivals:</strong> Breda Barst, Bevrijdingsfestival Breda, Palm Parkies, Et-Ska-Tera, De Kaaij, GoudSKAfestival, Offbeat festival, Breda Jazz Festival.</li>
-                    <li><strong data-i18n="shows-shared-title">Gedeeld podium met:</strong> Bazzookas, Gallowstreet, The Toasters, Mark Foggo's Skasters, Muyayo Riff, My Baby, Ernst Jansz.</li>
+                    <li data-i18n="shows-venues-item"><strong data-i18n="shows-venues-title">Podia:</strong> Paradiso Amsterdam, Breda Mezz, Tilburg 013, Bibelot Dordrecht, Den Bosch W2, EM2 Groningen, So What Gouda.</li>
+                    <li data-i18n="shows-festivals-item"><strong data-i18n="shows-festivals-title">Festivals:</strong> Breda Barst, Bevrijdingsfestival Breda, Palm Parkies, Et-Ska-Tera, De Kaaij, GoudSKAfestival, Offbeat festival, Breda Jazz Festival.</li>
+                    <li data-i18n="shows-shared-item"><strong data-i18n="shows-shared-title">Gedeeld podium met:</strong> Bazzookas, Gallowstreet, The Toasters, Mark Foggo's Skasters, Muyayo Riff, My Baby, Ernst Jansz.</li>
                 </ul>
             </section>
         </div>
@@ -1456,6 +1476,7 @@
                 "nav-disco": "Discografie",
                 "nav-shows": "Historie",
                 "nav-contact": "Contact",
+                "nav-shop": '<i class="fas fa-shopping-bag" aria-hidden="true"></i> Shop',
                 "socials-title": "Volg, Beluister & Shop",
                 "section-media": "Video & Foto's",
                 "section-music": "Beluister op Spotify",
@@ -1466,7 +1487,7 @@
                 "btn-tickets": "Tickets & Info",
                 "btn-free-info": "Gratis Entree & Info",
                 "no-shows-msg": "Binnenkort meer nieuwe optredens bekend!",
-                "agenda-footer": 'Blijf op de hoogte van nieuwe showbekendmakingen via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" style="color: var(--accent-yellow);">Songkick</a> en onze socials!',
+                "agenda-footer": 'Blijf op de hoogte van nieuwe showbekendmakingen via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow);">Songkick</a> en onze socials!',
                 "about-title-prefix": "Over",
                 "bio-p1": "De Bredase skaband <strong>SKIPPABEAT</strong> is uitgegroeid tot een vaste waarde in Breda en ver daarbuiten. Met hun topmuzikanten brengt SKIPPABEAT een energieke en veelzijdige ska-show die iedereen laat bewegen!",
                 "quote-text": '"Ska met een hoofdletter, punk met een knipoog, aanstekelijk als een malle."',
@@ -1475,6 +1496,17 @@
                 "bio-p4": "Gewapend met een arsenaal aan eigen tracks en een niet te stoppen live-energie raast de band langs feesten, kroegen en festivals. Trek je <em>skankin' shoes</em> maar vast aan, want als SKIPPABEAT speelt, gaat de zaal gegarandeerd plat!",
                 "lineup-title": "Bandbezetting",
                 "lineup-subtitle": "Elfkoppige bezetting op het podium:",
+                "member-mariska": "Mariska Kerst",
+                "member-michael": "Michael Benjaminsz",
+                "member-erik": "Erik De Ridder",
+                "member-dirk": "Dirk Kleemans",
+                "member-sander": "Sander Martinet",
+                "member-hans": "Hans Albers",
+                "member-tim": "Tim Schrijver",
+                "member-renate": "Renate de Jong",
+                "member-wouter": "Wouter van Bavel",
+                "member-leo": "Leo van Mook",
+                "member-diederik": "Diederik Smits",
                 "role-vocals": "Zang",
                 "role-hypeman": "Zang / Hypeman",
                 "role-guitar": "Gitaar",
@@ -1494,6 +1526,9 @@
                 "shows-venues-title": "Podia:",
                 "shows-festivals-title": "Festivals:",
                 "shows-shared-title": "Gedeeld podium met:",
+                "shows-venues-item": "<strong>Podia:</strong> Paradiso Amsterdam, Breda Mezz, Tilburg 013, Bibelot Dordrecht, Den Bosch W2, EM2 Groningen, So What Gouda.",
+                "shows-festivals-item": "<strong>Festivals:</strong> Breda Barst, Bevrijdingsfestival Breda, Palm Parkies, Et-Ska-Tera, De Kaaij, GoudSKAfestival, Offbeat festival, Breda Jazz Festival.",
+                "shows-shared-item": "<strong>Gedeeld podium met:</strong> Bazzookas, Gallowstreet, The Toasters, Mark Foggo's Skasters, Muyayo Riff, My Baby, Ernst Jansz.",
                 "contact-title": "Boekingen & Contact",
                 "contact-text": "Wil je SKIPPABEAT op jouw festival, podium of feest?",
                 "contact-btn": "Mail skippabeatnl@gmail.com",
@@ -1508,6 +1543,7 @@
                 "nav-disco": "Discography",
                 "nav-shows": "History",
                 "nav-contact": "Contact",
+                "nav-shop": '<i class="fas fa-shopping-bag" aria-hidden="true"></i> Shop',
                 "socials-title": "Follow, Listen & Shop",
                 "section-media": "Video & Photos",
                 "section-music": "Listen on Spotify",
@@ -1518,7 +1554,7 @@
                 "btn-tickets": "Tickets & Info",
                 "btn-free-info": "Free Entry & Info",
                 "no-shows-msg": "More shows announced soon!",
-                "agenda-footer": 'Stay updated on new show announcements via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" style="color: var(--accent-yellow);">Songkick</a> and our socials!',
+                "agenda-footer": 'Stay updated on new show announcements via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow);">Songkick</a> and our socials!',
                 "about-title-prefix": "About",
                 "bio-p1": "Ska band <strong>SKIPPABEAT</strong> from Breda (NL) has grown into an established household name in Breda and far beyond. With top musicians, SKIPPABEAT delivers an energetic and versatile ska show that gets everyone moving!",
                 "quote-text": '"Ska with a capital S, punk with a wink, infectious as hell."',
@@ -1527,6 +1563,17 @@
                 "bio-p4": "Armed with an arsenal of original tracks and unstoppable live energy, the band blasts through festivals, venues, and pubs. Put on your <em>skankin' shoes</em>, because when SKIPPABEAT plays, the place is guaranteed to go wild!",
                 "lineup-title": "Band Line-Up",
                 "lineup-subtitle": "Eleven-piece lineup on stage:",
+                "member-mariska": "Mariska Kerst",
+                "member-michael": "Michael Benjaminsz",
+                "member-erik": "Erik De Ridder",
+                "member-dirk": "Dirk Kleemans",
+                "member-sander": "Sander Martinet",
+                "member-hans": "Hans Albers",
+                "member-tim": "Tim Schrijver",
+                "member-renate": "Renate de Jong",
+                "member-wouter": "Wouter van Bavel",
+                "member-leo": "Leo van Mook",
+                "member-diederik": "Diederik Smits",
                 "role-vocals": "Vocals",
                 "role-hypeman": "Vocals / Hypeman",
                 "role-guitar": "Guitar",
@@ -1546,6 +1593,9 @@
                 "shows-venues-title": "Venues:",
                 "shows-festivals-title": "Festivals:",
                 "shows-shared-title": "Shared the stage with:",
+                "shows-venues-item": "<strong>Venues:</strong> Paradiso Amsterdam, Breda Mezz, Tilburg 013, Bibelot Dordrecht, Den Bosch W2, EM2 Groningen, So What Gouda.",
+                "shows-festivals-item": "<strong>Festivals:</strong> Breda Barst, Bevrijdingsfestival Breda, Palm Parkies, Et-Ska-Tera, De Kaaij, GoudSKAfestival, Offbeat festival, Breda Jazz Festival.",
+                "shows-shared-item": "<strong>Shared the stage with:</strong> Bazzookas, Gallowstreet, The Toasters, Mark Foggo's Skasters, Muyayo Riff, My Baby, Ernst Jansz.",
                 "contact-title": "Booking & Contact",
                 "contact-text": "Want SKIPPABEAT at your festival, venue, or party?",
                 "contact-btn": "Mail skippabeatnl@gmail.com",
@@ -1560,6 +1610,7 @@
                 "nav-disco": "Discographie",
                 "nav-shows": "Historique",
                 "nav-contact": "Contact",
+                "nav-shop": '<i class="fas fa-shopping-bag" aria-hidden="true"></i> Shop',
                 "socials-title": "Suivez, Écoutez & Achetez",
                 "section-media": "Vidéo & Photos",
                 "section-music": "Écoutez sur Spotify",
@@ -1570,15 +1621,26 @@
                 "btn-tickets": "Billets & Info",
                 "btn-free-info": "Entrée gratuite & Info",
                 "no-shows-msg": "Nouveaux concerts bientôt annoncés !",
-                "agenda-footer": 'Restez informés des nouveaux concerts via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" style="color: var(--accent-yellow);">Songkick</a> et nos réseaux sociaux !',
+                "agenda-footer": 'Restez informés des nouveaux concerts via <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow);">Songkick</a> et nos réseaux sociaux !',
                 "about-title-prefix": "À propos de",
                 "bio-p1": "Le groupe de ska <strong>SKIPPABEAT</strong> (Breda, Pays-Bas) est devenu une référence incontournable. Avec des musiciens de premier ordre, SKIPPABEAT offre un spectacle ska dynamique et varié qui fait bouger tout le monde !",
                 "quote-text": '"Du ska avec un grand S, du punk avec un clin d\'œil, terriblement contagieux."',
                 "bio-p2": "Depuis 12 ans, SKIPPABEAT enflamme toutes les scènes avec des concerts survoltés ! Né des cendres de Manoman, ce groupe est devenu une machine à ska parfaitement huilée, envoyant du ska énergique, du punk brut et du reggae à toute allure.",
-                "bio-p3": "Des voix puissantes, un MC explosif combiné à de gros samples, une section rythmique percutante et des cuivres cuivrés créent une expérience live survolté. Impossible de rester immobile ; chaque concert devient une grande fête.",
-                "bio-p4": "Armé d'un répertoire d'outils originaux et d'une énergie débordante, le groupe parcourt les festivals et les salles. Enfilez vos chaussures de dance, car quand SKIPPABEAT joue, l'ambiance est garantie !",
+                "bio-p3": "Des voix puissantes, un MC explosif combiné à de gros samples, une section rythmique percutante et des cuivres cuivrés créent une expérience live survoltée. Impossible de rester immobile ; chaque concert devient une grande fête.",
+                "bio-p4": "Armé d'un répertoire de morceaux originaux et d'une énergie débordante, le groupe parcourt les festivals et les salles. Enfilez vos chaussures de danse, car quand SKIPPABEAT joue, l'ambiance est garantie !",
                 "lineup-title": "Membres du groupe",
                 "lineup-subtitle": "Formation de onze musiciens sur scène :",
+                "member-mariska": "Mariska Kerst",
+                "member-michael": "Michael Benjaminsz",
+                "member-erik": "Erik De Ridder",
+                "member-dirk": "Dirk Kleemans",
+                "member-sander": "Sander Martinet",
+                "member-hans": "Hans Albers",
+                "member-tim": "Tim Schrijver",
+                "member-renate": "Renate de Jong",
+                "member-wouter": "Wouter van Bavel",
+                "member-leo": "Leo van Mook",
+                "member-diederik": "Diederik Smits",
                 "role-vocals": "Chant",
                 "role-hypeman": "Chant / Hypeman",
                 "role-guitar": "Guitare",
@@ -1598,6 +1660,9 @@
                 "shows-venues-title": "Salles :",
                 "shows-festivals-title": "Festivals :",
                 "shows-shared-title": "Scène partagée avec :",
+                "shows-venues-item": "<strong>Salles :</strong> Paradiso Amsterdam, Breda Mezz, Tilburg 013, Bibelot Dordrecht, Den Bosch W2, EM2 Groningen, So What Gouda.",
+                "shows-festivals-item": "<strong>Festivals :</strong> Breda Barst, Bevrijdingsfestival Breda, Palm Parkies, Et-Ska-Tera, De Kaaij, GoudSKAfestival, Offbeat festival, Breda Jazz Festival.",
+                "shows-shared-item": "<strong>Scène partagée avec :</strong> Bazzookas, Gallowstreet, The Toasters, Mark Foggo's Skasters, Muyayo Riff, My Baby, Ernst Jansz.",
                 "contact-title": "Réservations & Contact",
                 "contact-text": "Vous voulez SKIPPABEAT dans votre festival, salle ou fête ?",
                 "contact-btn": "Envoyer un mail à skippabeatnl@gmail.com",
@@ -1612,6 +1677,7 @@
                 "nav-disco": "Diskografie",
                 "nav-shows": "Historie",
                 "nav-contact": "Kontakt",
+                "nav-shop": '<i class="fas fa-shopping-bag" aria-hidden="true"></i> Shop',
                 "socials-title": "Folgen, Hören & Shoppen",
                 "section-media": "Video & Fotos",
                 "section-music": "Auf Spotify hören",
@@ -1622,15 +1688,26 @@
                 "btn-tickets": "Tickets & Info",
                 "btn-free-info": "Eintritt frei & Info",
                 "no-shows-msg": "Weitere Show-Ankündigungen in Kürze!",
-                "agenda-footer": 'Bleiben Sie über neue Show-Ankündigungen auf <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" style="color: var(--accent-yellow);">Songkick</a> und unseren Socials informiert!',
+                "agenda-footer": 'Bleiben Sie über neue Show-Ankündigungen auf <a href="https://www.songkick.com/artists/8661379-skippabeat" target="_blank" rel="noopener noreferrer" style="color: var(--accent-yellow);">Songkick</a> und unseren Socials informiert!',
                 "about-title-prefix": "Über",
                 "bio-p1": "Die Ska-Band <strong>SKIPPABEAT</strong> aus Breda (Niederlande) ist zu einer festen Größe geworden. Mit ihren erstklassigen Musikern liefert SKIPPABEAT eine energiegeladene Ska-Show, die jeden zum Tanzen bringt!",
                 "quote-text": '"Ska mit einem großen S, Punk mit einem Augenzwinkern, ansteckend wie verrückt."',
-                "bio-p2": "Seit 12 Jahren stellt SKIPPABEAT jede Bühne mit mitreißenden Ska-Shows auf den Kopf! Aus der Asche von Manoman entstanden, hat sich die Truppe zu einer gut geölten Ska-Maschine entwickelt, die mitreißenden Ska, rauem Punk und satten Reggae im Eiltempo ablifert.",
+                "bio-p2": "Seit 12 Jahren stellt SKIPPABEAT jede Bühne mit mitreißenden Ska-Shows auf den Kopf! Aus der Asche von Manoman entstanden, hat sich die Truppe zu einer gut geölten Ska-Maschine entwickelt, die mitreißenden Ska, rauen Punk und satten Reggae im Eiltempo abliefert.",
                 "bio-p3": "Kraftvoller Gesang, ein explosiver MC kombiniert mit dicken Samples, eine pumpende Rhythmusgruppe und fett geblasene Bläsersätze sind der Treibstoff für ein energetisches Live-Erlebnis. Stillstehen gibt es nicht; jeder Auftritt wird zu einer ausgelassenen Party.",
-                "bio-p4": "Bewaffnet mit eigenen Tracks und unaufhaltsamer Live-Energie tourt die Band durch Festivals, Clubs und Kneipen. Zieh deine Tanzschuhe an, denn wenn SKIPPABEAT speelt, bebt der Saal!",
+                "bio-p4": "Bewaffnet mit eigenen Tracks und unaufhaltsamer Live-Energie tourt die Band durch Festivals, Clubs und Kneipen. Zieh deine Tanzschuhe an, denn wenn SKIPPABEAT spielt, bebt der Saal!",
                 "lineup-title": "Bandbesetzung",
                 "lineup-subtitle": "Elfköpfige Besetzung auf der Bühne:",
+                "member-mariska": "Mariska Kerst",
+                "member-michael": "Michael Benjaminsz",
+                "member-erik": "Erik De Ridder",
+                "member-dirk": "Dirk Kleemans",
+                "member-sander": "Sander Martinet",
+                "member-hans": "Hans Albers",
+                "member-tim": "Tim Schrijver",
+                "member-renate": "Renate de Jong",
+                "member-wouter": "Wouter van Bavel",
+                "member-leo": "Leo van Mook",
+                "member-diederik": "Diederik Smits",
                 "role-vocals": "Gesang",
                 "role-hypeman": "Gesang / Hypeman",
                 "role-guitar": "Gitarre",
@@ -1650,6 +1727,9 @@
                 "shows-venues-title": "Bühnen:",
                 "shows-festivals-title": "Festivals:",
                 "shows-shared-title": "Bühne geteilt mit:",
+                "shows-venues-item": "<strong>Bühnen:</strong> Paradiso Amsterdam, Breda Mezz, Tilburg 013, Bibelot Dordrecht, Den Bosch W2, EM2 Groningen, So What Gouda.",
+                "shows-festivals-item": "<strong>Festivals:</strong> Breda Barst, Bevrijdingsfestival Breda, Palm Parkies, Et-Ska-Tera, De Kaaij, GoudSKAfestival, Offbeat festival, Breda Jazz Festival.",
+                "shows-shared-item": "<strong>Bühne geteilt mit:</strong> Bazzookas, Gallowstreet, The Toasters, Mark Foggo's Skasters, Muyayo Riff, My Baby, Ernst Jansz.",
                 "contact-title": "Buchungen & Kontakt",
                 "contact-text": "Möchtest du SKIPPABEAT auf deinem Festival, deiner Bühne oder Party buchen?",
                 "contact-btn": "E-Mail an skippabeatnl@gmail.com",
@@ -1848,7 +1928,7 @@
 
         }
 
-        function setLanguage(lang) {
+function setLanguage(lang) {
             document.documentElement.lang = lang;
             
             ['nl', 'en', 'fr', 'de'].forEach(l => {
